@@ -41,7 +41,8 @@ function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
-
+const [polarBusy, setPolarBusy] = useState(false);
+const [polarNotice, setPolarNotice] = useState("");
   useEffect(() => {
     if (!supabase) {
       setLoading(false);
@@ -102,7 +103,29 @@ function App() {
   async function signOut() {
     await supabase.auth.signOut();
     setPage("home");
+  }async function connectPolar() {
+  setPolarBusy(true);
+  setPolarNotice("");
+
+  const { data, error } = await supabase.functions.invoke(
+    "polar-connect",
+    { method: "POST" }
+  );
+
+  setPolarBusy(false);
+
+  if (error) {
+    setPolarNotice(`Kunde inte starta Polar-anslutningen: ${error.message}`);
+    return;
   }
+
+  if (!data?.url) {
+    setPolarNotice("Polar returnerade ingen anslutningsadress.");
+    return;
+  }
+
+  window.location.href = data.url;
+}
 
   async function addTask(task) {
     const row = { ...task, done: false };
@@ -454,15 +477,30 @@ function App() {
             {page === "training" && (
               <div className="section-layout">
                 <section className="panel">
-                  <div className="panel-head">
-                    <div>
-                      <p className="eyebrow">TRÄNINGSLOGG</p>
-                      <h2>Planera och registrera</h2>
-                    </div>
-                    <button className="primary" onClick={() => setShowWorkout(true)}>
-                      <Plus size={16} /> Registrera pass
-                    </button>
-                  </div>
+                 <div className="panel-head">
+  <div>
+    <p className="eyebrow">TRÄNINGSLOGG</p>
+    <h2>Planera och registrera</h2>
+  </div>
+
+  <div className="today-actions">
+    <button
+      className="secondary"
+      onClick={connectPolar}
+      disabled={polarBusy}
+    >
+      {polarBusy ? "Ansluter..." : "Anslut Polar"}
+    </button>
+
+    <button className="primary" onClick={() => setShowWorkout(true)}>
+      <Plus size={16} /> Registrera pass
+    </button>
+  </div>
+</div>
+
+{polarNotice && (
+  <div className="notice-bar">{polarNotice}</div>
+)}
 
                   <WeekCalendar
                     days={days}
