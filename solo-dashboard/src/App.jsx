@@ -127,7 +127,33 @@ const [polarNotice, setPolarNotice] = useState("");
 
   window.location.href = data.url;
 }
+  async function syncPolar() {
+    setPolarSyncBusy(true);
+    setPolarNotice("");
 
+    const { data, error } = await supabase.functions.invoke(
+      "polar-sync",
+      { method: "POST" }
+    );
+
+    setPolarSyncBusy(false);
+
+    if (error) {
+      setPolarNotice(`Polar-synkroniseringen misslyckades: ${error.message}`);
+      return;
+    }
+
+    const { data: refreshed, error: loadError } = await supabase
+      .from("training_sessions")
+      .select("*")
+      .order("session_date", { ascending: false });
+
+    if (!loadError) setWorkouts(refreshed || []);
+
+    setPolarNotice(
+      `Polar synkroniserat: ${data.imported} nya pass importerade, ${data.skipped} redan importerade.`
+    );
+  }
   async function addTask(task) {
     const row = { ...task, done: false };
 
