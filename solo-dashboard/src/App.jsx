@@ -42,6 +42,7 @@ function App() {
   const [password, setPassword] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
 const [polarBusy, setPolarBusy] = useState(false);
+  const [polarSyncBusy, setPolarSyncBusy] = useState(false);
 const [polarNotice, setPolarNotice] = useState("");
   useEffect(() => {
     if (!supabase) {
