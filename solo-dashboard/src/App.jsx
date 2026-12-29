@@ -518,7 +518,13 @@ const [polarNotice, setPolarNotice] = useState("");
     >
       {polarBusy ? "Ansluter..." : "Anslut Polar"}
     </button>
-
+<button
+  className="secondary"
+  onClick={syncPolar}
+  disabled={polarSyncBusy || polarBusy}
+>
+  {polarSyncBusy ? "Synkroniserar..." : "Synka Polar"}
+</button>
     <button className="primary" onClick={() => setShowWorkout(true)}>
       <Plus size={16} /> Registrera pass
     </button>
