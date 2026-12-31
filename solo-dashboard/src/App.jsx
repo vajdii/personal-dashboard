@@ -44,6 +44,8 @@ function App() {
 const [polarBusy, setPolarBusy] = useState(false);
   const [polarSyncBusy, setPolarSyncBusy] = useState(false);
 const [polarNotice, setPolarNotice] = useState("");
+  const [concept2Busy, setConcept2Busy] = useState(false);
+const [concept2Notice, setConcept2Notice] = useState("");
   useEffect(() => {
     if (!supabase) {
       setLoading(false);
@@ -142,7 +144,32 @@ const [polarNotice, setPolarNotice] = useState("");
       setPolarNotice(`Polar-synkroniseringen misslyckades: ${error.message}`);
       return;
     }
+async function syncConcept2() {
+  setConcept2Busy(true);
+  setConcept2Notice("");
 
+  const { data, error } = await supabase.functions.invoke(
+    "concept2-sync",
+    { method: "POST" }
+  );
+
+  setConcept2Busy(false);
+
+  if (error || !data?.success) {
+    setConcept2Notice(
+      `Concept2-synkroniseringen misslyckades: ${
+        error?.message || data?.message || "Okänt fel"
+      }`
+    );
+    return;
+  }
+
+  setConcept2Notice(
+    `Concept2 anslutet! ${data.totalOnPage} pass hämtades. Maskintyper: ${
+      JSON.stringify(data.types)
+    }`
+  );
+}
     const { data: refreshed, error: loadError } = await supabase
       .from("training_sessions")
       .select("*")
@@ -525,12 +552,21 @@ const [polarNotice, setPolarNotice] = useState("");
 >
   {polarSyncBusy ? "Synkroniserar..." : "Synka Polar"}
 </button>
+    <button
+  className="secondary"
+  onClick={syncConcept2}
+  disabled={concept2Busy}
+>
+  {concept2Busy ? "Synkroniserar..." : "Synka Concept2"}
+</button>
     <button className="primary" onClick={() => setShowWorkout(true)}>
       <Plus size={16} /> Registrera pass
     </button>
   </div>
 </div>
-
+{concept2Notice && (
+  <p className="notice">{concept2Notice}</p>
+)}
 {polarNotice && (
   <div className="notice-bar">{polarNotice}</div>
 )}
