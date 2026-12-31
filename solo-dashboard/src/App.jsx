@@ -565,7 +565,10 @@ async function syncConcept2() {
 </button>
     <button
   className="secondary"
-  onClick={syncConcept2}
+  onClick={() => {
+  alert("Concept2-knappen fungerar!");
+  syncConcept2();
+}}
   disabled={concept2Busy}
 >
   {concept2Busy ? "Synkroniserar..." : "Synka Concept2"}
