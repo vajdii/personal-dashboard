@@ -162,25 +162,34 @@ async function syncConcept2() {
   setConcept2Busy(true);
   setConcept2Notice("");
 
-  const { data, error } = await supabase.functions.invoke(
-    "concept2-sync",
-    { method: "POST" }
-  );
+  try {
+    if (!supabase) {
+      throw new Error("Supabase är inte konfigurerat.");
+    }
 
-  setConcept2Busy(false);
-
-  if (error || !data?.success) {
-    setConcept2Notice(
-      `Concept2-synkroniseringen misslyckades: ${
-        error?.message || data?.message || "Okänt fel"
-      }`
+    const { data, error } = await supabase.functions.invoke(
+      "concept2-sync",
+      { method: "POST" }
     );
-    return;
-  }
 
-setConcept2Notice(
-  `Concept2 klart! ${data.imported} nya pass importerades av ${data.totalFetched} hämtade. ${data.skippedExisting} redan importerade och ${data.matchedPolar} kopplades till Polar.`
-);
+    if (error) {
+      throw error;
+    }
+
+    if (!data?.success) {
+      throw new Error(data?.message || "Okänt fel");
+    }
+
+    setConcept2Notice(
+      `Concept2 klart! ${data.imported} nya pass importerades av ${data.totalFetched} hämtade. ${data.skippedExisting} redan importerade och ${data.matchedPolar} kopplades till Polar.`
+    );
+  } catch (error) {
+    setConcept2Notice(
+      `Concept2-fel: ${error.message || "Okänt fel"}`
+    );
+  } finally {
+    setConcept2Busy(false);
+  }
 }
 
   async function addTask(task) {
