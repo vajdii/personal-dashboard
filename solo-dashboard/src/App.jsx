@@ -109,12 +109,12 @@ const [concept2Notice, setConcept2Notice] = useState("");
   }async function connectPolar() {
   setPolarBusy(true);
   setPolarNotice("");
-
+alert("Startar anrop till Supabase");
   const { data, error } = await supabase.functions.invoke(
     "polar-connect",
     { method: "POST" }
   );
-
+alert("Supabase svarade");
   setPolarBusy(false);
 
   if (error) {
