@@ -44,7 +44,7 @@ function App() {
 const [polarBusy, setPolarBusy] = useState(false);
   const [polarSyncBusy, setPolarSyncBusy] = useState(false);
 const [polarNotice, setPolarNotice] = useState("");
-  const [concept2Busy, setConcept2Busy] = useState(false);
+  const [concept2Busy, Busy] = useState(false);
 const [concept2Notice, setConcept2Notice] = useState("");
   useEffect(() => {
     if (!supabase) {
@@ -179,7 +179,7 @@ async function syncConcept2() {
   }
 
 setConcept2Notice(
-  `Concept2 klart! ${data.imported} nya pass importerades av ${data.totalFetched} hämtade. ${data.skippedExisting} redan importerade och ${data.skippedPolar} matchade mot Polar.`
+  `Concept2 klart! ${data.imported} nya pass importerades av ${data.totalFetched} hämtade. ${data.skippedExisting} redan importerade och ${data.matchedPolar} kopplades till Polar.`
 );
 }
 
