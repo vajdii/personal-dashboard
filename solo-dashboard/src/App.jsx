@@ -178,11 +178,9 @@ async function syncConcept2() {
     return;
   }
 
-  setConcept2Notice(
-    `Concept2 anslutet! ${data.totalOnPage} pass hämtades. Maskintyper: ${
-      JSON.stringify(data.types)
-    }`
-  );
+setConcept2Notice(
+  `Concept2 klart! ${data.imported} nya pass importerades av ${data.totalFetched} hämtade. ${data.skippedExisting} redan importerade och ${data.skippedPolar} matchade mot Polar.`
+);
 }
 
   async function addTask(task) {
