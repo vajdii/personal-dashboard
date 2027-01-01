@@ -31,6 +31,7 @@ const weekDays = (offset = 0) => {
 function App() {
   const [session, setSession] = useState(null);
   const [page, setPage] = useState("home");
+  const [selectedWorkout, setSelectedWorkout] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [workouts, setWorkouts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -44,7 +45,7 @@ function App() {
 const [polarBusy, setPolarBusy] = useState(false);
   const [polarSyncBusy, setPolarSyncBusy] = useState(false);
 const [polarNotice, setPolarNotice] = useState("");
-  const [concept2Busy, setConcept2Busy] = useState(false);
+  const [concept2Busy, Busy] = useState(false);
 const [concept2Notice, setConcept2Notice] = useState("");
   useEffect(() => {
     if (!supabase) {
@@ -423,7 +424,10 @@ async function syncConcept2() {
                         <WorkoutRow
                           key={w.id}
                           workout={w}
-                          open={() => setPage("training")}
+                         open={() => {
+  setSelectedWorkout(w);
+  setPage("training");
+}}
                         />
                       ))}
                     </div>
@@ -517,7 +521,17 @@ async function syncConcept2() {
 
                   {workouts.slice(0, 4).length ? (
                     workouts.slice(0, 4).map(w => (
-                      <div className="history-row" key={w.id}>
+                    <div
+  className="history-row"
+  key={w.id}
+ onClick={() => {
+  setSelectedWorkout(w);
+  setPage("training");
+}}
+  role="button"
+  tabIndex={0}
+  style={{ cursor: "pointer" }}
+>
                         <span className="history-icon"><Activity size={16} /></span>
                         <span>
                           <b>{w.title}</b>
@@ -596,28 +610,84 @@ async function syncConcept2() {
                 </section>
 
                 <section className="panel">
-                  <p className="eyebrow">HISTORIK</p>
-                  <h2>Tidigare pass</h2>
+   {selectedWorkout ? (
+  <div>
+    <button
+      className="secondary"
+      onClick={() => setSelectedWorkout(null)}
+    >
+      <ArrowLeft size={16} /> Tillbaka till historiken
+    </button>
 
-                  {workouts.length ? (
-                    workouts.map(w => (
-                      <div className="history-row" key={w.id}>
-                        <span className="history-icon"><Activity size={16} /></span>
-                        <span>
-                          <b>{w.title}</b>
-                          <small>
-                            {w.session_date} · {w.kind === "strength" ? "Styrka" : "Kondition"}
-                            {w.notes ? ` · ${w.notes}` : ""}
-                          </small>
-                        </span>
-                        <span className="muted">
-                          {w.duration_minutes ? `${w.duration_minutes} min` : "—"}
-                        </span>
-                      </div>
-                    ))
-                  ) : (
-                    <div className="empty">Du har inte registrerat några pass ännu.</div>
-                  )}
+    <p className="eyebrow">TRÄNINGSPASS</p>
+    <h2>{selectedWorkout.title}</h2>
+
+    <div className="history-row">
+      <span>Datum</span>
+      <b>{selectedWorkout.session_date}</b>
+    </div>
+
+    <div className="history-row">
+      <span>Typ</span>
+      <b>{selectedWorkout.kind === "strength" ? "Styrka" : "Kondition"}</b>
+    </div>
+
+    <div className="history-row">
+      <span>Varaktighet</span>
+      <b>
+        {selectedWorkout.duration_minutes
+          ? `${selectedWorkout.duration_minutes} min`
+          : "—"}
+      </b>
+    </div>
+
+    <div className="history-row">
+      <span>Distans</span>
+      <b>
+        {selectedWorkout.distance_km
+          ? `${selectedWorkout.distance_km} km`
+          : "—"}
+      </b>
+    </div>
+
+    <div className="history-row">
+      <span>Anteckningar</span>
+      <b>{selectedWorkout.notes || "Inga anteckningar"}</b>
+    </div>
+  </div>
+) : (
+  <>
+    <p className="eyebrow">HISTORIK</p>
+    <h2>Tidigare pass</h2>
+
+    {workouts.length ? (
+      workouts.map(w => (
+        <div
+          className="history-row"
+          key={w.id}
+          onClick={() => setSelectedWorkout(w)}
+          role="button"
+          tabIndex={0}
+          style={{ cursor: "pointer" }}
+        >
+          <span className="history-icon"><Activity size={16} /></span>
+          <span>
+            <b>{w.title}</b>
+            <small>
+              {w.session_date} · {w.kind === "strength" ? "Styrka" : "Kondition"}
+              {w.notes ? ` · ${w.notes}` : ""}
+            </small>
+          </span>
+          <span className="muted">
+            {w.duration_minutes ? `${w.duration_minutes} min` : "—"}
+          </span>
+        </div>
+      ))
+    ) : (
+      <div className="empty">Du har inte registrerat några pass ännu.</div>
+    )}
+  </>
+)}
                 </section>
               </div>
             )}
