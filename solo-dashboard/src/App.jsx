@@ -44,7 +44,7 @@ function App() {
 const [polarBusy, setPolarBusy] = useState(false);
   const [polarSyncBusy, setPolarSyncBusy] = useState(false);
 const [polarNotice, setPolarNotice] = useState("");
-  const [concept2Busy, Busy] = useState(false);
+  const [concept2Busy, setConcept2Busy] = useState(false);
 const [concept2Notice, setConcept2Notice] = useState("");
   useEffect(() => {
     if (!supabase) {
