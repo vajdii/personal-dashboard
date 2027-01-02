@@ -650,7 +650,25 @@ async function syncConcept2() {
           : "—"}
       </b>
     </div>
+{selectedWorkout.details?.polar?.runningSplits?.length > 0 && (
+  <div className="activity-section">
+    <p className="eyebrow">KILOMETERTIDER</p>
 
+    {selectedWorkout.details.polar.runningSplits.map((split, index) => {
+      const minutes = Math.floor(split.paceSecondsPerKm / 60);
+      const seconds = split.paceSecondsPerKm % 60;
+
+      return (
+        <div className="history-row" key={index}>
+          <span>Km {split.kilometer}</span>
+          <b>
+            {minutes}:{String(seconds).padStart(2, "0")} min/km
+          </b>
+        </div>
+      );
+    })}
+  </div>
+)}
     <div className="history-row">
       <span>Anteckningar</span>
       <b>{selectedWorkout.notes || "Inga anteckningar"}</b>
