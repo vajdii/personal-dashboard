@@ -679,26 +679,50 @@ async function syncConcept2() {
         </div>
       ))}
 
-    {selectedWorkout.details?.polar?.exercises?.[0]?.zones
-      ?.filter(zone => zone.type === "ZONE_TYPE_HEART_RATE")
-      .map((zone, index) => (
-        <div key={index} className="activity-section">
-          <p className="eyebrow">TID I PULSZONER</p>
+  
+{selectedWorkout.details?.polar?.exercises?.[0]?.zones
+  ?.filter(zone => zone.type === "ZONE_TYPE_HEART_RATE")
+  .map((zone, index) => {
+    const totalTime = zone.zones.reduce(
+      (sum, z) => sum + (z.inZone ?? 0),
+      0
+    );
 
-          {zone.zones.map((z, i) => (
-            <div className="history-row" key={i}>
-              <span>
-                Zon {i + 1} ({z.lowerLimit}–{z.higherLimit} bpm)
-              </span>
-              <b>
-                {z.inZone != null
-                  ? `${Math.floor(z.inZone / 60000)} min ${Math.floor((z.inZone % 60000) / 1000)} sek`
-                  : "—"}
-              </b>
+    return (
+      <div key={index} className="activity-section">
+        <p className="eyebrow">TID I PULSZONER</p>
+
+        {zone.zones.map((z, i) => {
+          const percentage = totalTime > 0
+            ? ((z.inZone ?? 0) / totalTime) * 100
+            : 0;
+
+          return (
+            <div className="zone-row" key={i}>
+              <div className="zone-info">
+                <span>
+                  Zon {i + 1} ({z.lowerLimit}–{z.higherLimit} bpm)
+                </span>
+                <b>
+                  {z.inZone != null
+                    ? `${Math.floor(z.inZone / 60000)} min ${Math.floor((z.inZone % 60000) / 1000)} sek`
+                    : "—"}
+                </b>
+              </div>
+
+              <div className="zone-bar">
+                <div
+                  className={`zone-fill zone-${i + 1}`}
+                  style={{ width: `${percentage}%` }}
+                />
+              </div>
             </div>
-          ))}
-        </div>
-      ))}
+          );
+        })}
+      </div>
+    );
+  })}
+
   </div>
 ) : (
   <>
