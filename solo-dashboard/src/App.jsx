@@ -677,6 +677,7 @@ async function syncConcept2() {
       </div>
     </div>
   ))}
+     </div> 
 ) : (
   <>
     <p className="eyebrow">HISTORIK</p>
