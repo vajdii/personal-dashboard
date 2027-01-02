@@ -687,6 +687,17 @@ async function syncConcept2() {
       (sum, z) => sum + (z.inZone ?? 0),
       0
     );
+    const highestZone = zone.zones.reduce(
+  (highest, z, i) =>
+    (z.inZone ?? 0) > 0 ? i + 1 : highest,
+  0
+);
+
+const mostTimeZone = zone.zones.reduce(
+  (best, z, i, arr) =>
+    (z.inZone ?? 0) > (arr[best]?.inZone ?? 0) ? i : best,
+  0
+);
 
     return (
       <div key={index} className="activity-section">
