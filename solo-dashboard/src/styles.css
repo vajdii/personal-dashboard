@@ -51,3 +51,41 @@
     gap: 0;
   }
 }
+
+.zone-row {
+  margin-bottom: 14px;
+}
+
+.zone-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.zone-info b {
+  white-space: nowrap;
+}
+
+.zone-bar {
+  height: 9px;
+  width: 100%;
+  background: var(--border-color, #e5e7eb);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.zone-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.zone-1 { background: #60a5fa; }
+.zone-2 { background: #34d399; }
+.zone-3 { background: #fbbf24; }
+.zone-4 { background: #fb923c; }
+.zone-5 { background: #f87171; }
+
