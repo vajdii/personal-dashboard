@@ -703,11 +703,11 @@ async function syncConcept2() {
                 <span>
                   Zon {i + 1} ({z.lowerLimit}–{z.higherLimit} bpm)
                 </span>
-                <b>
-                  {z.inZone != null
-                    ? `${Math.floor(z.inZone / 60000)} min ${Math.floor((z.inZone % 60000) / 1000)} sek`
-                    : "—"}
-                </b>
+              <b>
+  {z.inZone != null
+    ? `${Math.floor(z.inZone / 60000)} min ${Math.floor((z.inZone % 60000) / 1000)} sek · ${Math.round(percentage)}%`
+    : "—"}
+</b>
               </div>
 
               <div className="zone-bar">
