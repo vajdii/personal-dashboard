@@ -672,32 +672,7 @@ async function syncConcept2() {
       </div>
 
       <div className="history-row">
-        <span>Minpuls</span>
-        <b>{stat.min ?? "—"} bpm</b>
-      </div>
-  ))}
-    {selectedWorkout.details?.polar?.exercises?.[0]?.statistics?.statistics
-  ?.filter(stat => stat.type === "STATISTICS_TYPE_HEART_RATE")
-  .map((stat, index) => (
-    <div key={index} className="activity-section">
-      <p className="eyebrow">PULSSTATISTIK</p>
-
-      <div className="history-row">
-        <span>Medelpuls</span>
-        <b>{stat.avg ?? "—"} bpm</b>
-      </div>
-
-      <div className="history-row">
-        <span>Maxpuls</span>
-        <b>{stat.max ?? "—"} bpm</b>
-      </div>
-
-      <div className="history-row">
-        <span>Minpuls</span>
-        <b>{stat.min ?? "—"} bpm</b>
-      </div>
-    </div>
-  ))}
+       
 
 {selectedWorkout.details?.polar?.exercises?.[0]?.zones
   ?.filter(zone => zone.type === "ZONE_TYPE_HEART_RATE")
