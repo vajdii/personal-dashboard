@@ -69,23 +69,47 @@
   white-space: nowrap;
 }
 
+
+.zone-row {
+  margin-bottom: 18px;
+}
+
+.zone-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.zone-info b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .zone-bar {
-  height: 9px;
+  height: 12px;
   width: 100%;
   background: var(--border-color, #e5e7eb);
-  border-radius: 20px;
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .zone-fill {
   height: 100%;
-  border-radius: 20px;
-  transition: width 0.3s ease;
+  border-radius: 999px;
+  transition: width 0.8s ease;
+  animation: zone-appear 0.8s ease both;
 }
 
-.zone-1 { background: #60a5fa; }
-.zone-2 { background: #34d399; }
-.zone-3 { background: #fbbf24; }
-.zone-4 { background: #fb923c; }
-.zone-5 { background: #f87171; }
+.zone-1 { background: linear-gradient(90deg, #60a5fa, #3b82f6); }
+.zone-2 { background: linear-gradient(90deg, #34d399, #10b981); }
+.zone-3 { background: linear-gradient(90deg, #fcd34d, #f59e0b); }
+.zone-4 { background: linear-gradient(90deg, #fdba74, #f97316); }
+.zone-5 { background: linear-gradient(90deg, #fca5a5, #ef4444); }
 
+@keyframes zone-appear {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
