@@ -678,6 +678,26 @@ async function syncConcept2() {
     </div>
   ))}
      </div> 
+                {selectedWorkout.details?.polar?.exercises?.[0]?.zones
+  ?.filter(zone => zone.type === "ZONE_TYPE_HEART_RATE")
+  .map((zone, index) => (
+    <div key={index} className="activity-section">
+      <p className="eyebrow">TID I PULSZONER</p>
+
+      {zone.zones.map((z, i) => (
+        <div className="history-row" key={i}>
+          <span>
+            Zon {i + 1} ({z.lowerLimit}–{z.higherLimit} bpm)
+          </span>
+          <b>
+            {z.inZone != null
+              ? `${Math.floor(z.inZone / 60000)} min ${Math.floor((z.inZone % 60000) / 1000)} sek`
+              : "—"}
+          </b>
+        </div>
+      ))}
+    </div>
+  ))}
 ) : (
   <>
     <p className="eyebrow">HISTORIK</p>
