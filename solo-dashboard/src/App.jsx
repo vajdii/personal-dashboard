@@ -729,6 +729,7 @@ async function syncConcept2() {
     )}
   </>
 )}
+         </div>
                 </section>
               </div>
             )}
