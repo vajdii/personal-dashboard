@@ -703,6 +703,29 @@ const mostTimeZone = zone.zones.reduce(
       <div key={index} className="activity-section">
         <p className="eyebrow">TID I PULSZONER</p>
 
+<div className="zone-summary">
+  <div className="zone-summary-card">
+    <span>Total tid</span>
+    <strong>
+      {Math.floor(totalTime / 60000)} min
+    </strong>
+  </div>
+
+  <div className="zone-summary-card">
+    <span>Högsta zon</span>
+    <strong>
+      {highestZone > 0 ? `Zon ${highestZone}` : "—"}
+    </strong>
+  </div>
+
+  <div className="zone-summary-card">
+    <span>Mest tid i</span>
+    <strong>
+      {totalTime > 0 ? `Zon ${mostTimeZone + 1}` : "—"}
+    </strong>
+  </div>
+</div>
+
         {zone.zones.map((z, i) => {
           const percentage = totalTime > 0
             ? ((z.inZone ?? 0) / totalTime) * 100
