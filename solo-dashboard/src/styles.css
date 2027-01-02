@@ -145,7 +145,7 @@
 
 @media (max-width: 500px) {
   .zone-summary {
-    gap: 7px;
+    gap: 12px;
   }
 
   .zone-summary-card {
