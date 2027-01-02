@@ -675,7 +675,6 @@ async function syncConcept2() {
         <span>Minpuls</span>
         <b>{stat.min ?? "—"} bpm</b>
       </div>
-    </div>
   ))}
                 {selectedWorkout.details?.polar?.exercises?.[0]?.zones
   ?.filter(zone => zone.type === "ZONE_TYPE_HEART_RATE")
