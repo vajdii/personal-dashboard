@@ -610,7 +610,8 @@ async function syncConcept2() {
                 </section>
 
                 <section className="panel">
-   {selectedWorkout ? (
+
+{selectedWorkout ? (
   <div>
     <button
       className="secondary"
@@ -650,52 +651,55 @@ async function syncConcept2() {
       </b>
     </div>
 
-  <div className="history-row">
-  <span>Anteckningar</span>
-  <b>{selectedWorkout.notes || "Inga anteckningar"}</b>
-</div>
+    <div className="history-row">
+      <span>Anteckningar</span>
+      <b>{selectedWorkout.notes || "Inga anteckningar"}</b>
+    </div>
 
-{selectedWorkout.details?.polar?.exercises?.[0]?.statistics?.statistics
-  ?.filter(stat => stat.type === "STATISTICS_TYPE_HEART_RATE")
-  .map((stat, index) => (
-    <div key={index} className="activity-section">
-      <p className="eyebrow">PULSSTATISTIK</p>
+    {selectedWorkout.details?.polar?.exercises?.[0]?.statistics?.statistics
+      ?.filter(stat => stat.type === "STATISTICS_TYPE_HEART_RATE")
+      .map((stat, index) => (
+        <div key={index} className="activity-section">
+          <p className="eyebrow">PULSSTATISTIK</p>
 
-      <div className="history-row">
-        <span>Medelpuls</span>
-        <b>{stat.avg ?? "—"} bpm</b>
-      </div>
+          <div className="history-row">
+            <span>Medelpuls</span>
+            <b>{stat.avg ?? "—"} bpm</b>
+          </div>
 
-      <div className="history-row">
-        <span>Maxpuls</span>
-        <b>{stat.max ?? "—"} bpm</b>
-      </div>
+          <div className="history-row">
+            <span>Maxpuls</span>
+            <b>{stat.max ?? "—"} bpm</b>
+          </div>
 
-      <div className="history-row">
-       
-
-{selectedWorkout.details?.polar?.exercises?.[0]?.zones
-  ?.filter(zone => zone.type === "ZONE_TYPE_HEART_RATE")
-  .map((zone, index) => (
-    <div key={index} className="activity-section">
-      <p className="eyebrow">TID I PULSZONER</p>
-
-      {zone.zones.map((z, i) => (
-        <div className="history-row" key={i}>
-          <span>
-            Zon {i + 1} ({z.lowerLimit}–{z.higherLimit} bpm)
-          </span>
-          <b>
-            {z.inZone != null
-              ? `${Math.floor(z.inZone / 60000)} min ${Math.floor((z.inZone % 60000) / 1000)} sek`
-              : "—"}
-          </b>
+          <div className="history-row">
+            <span>Minpuls</span>
+            <b>{stat.min ?? "—"} bpm</b>
+          </div>
         </div>
       ))}
-    </div>
-  ))}
 
-</div>
+    {selectedWorkout.details?.polar?.exercises?.[0]?.zones
+      ?.filter(zone => zone.type === "ZONE_TYPE_HEART_RATE")
+      .map((zone, index) => (
+        <div key={index} className="activity-section">
+          <p className="eyebrow">TID I PULSZONER</p>
+
+          {zone.zones.map((z, i) => (
+            <div className="history-row" key={i}>
+              <span>
+                Zon {i + 1} ({z.lowerLimit}–{z.higherLimit} bpm)
+              </span>
+              <b>
+                {z.inZone != null
+                  ? `${Math.floor(z.inZone / 60000)} min ${Math.floor((z.inZone % 60000) / 1000)} sek`
+                  : "—"}
+              </b>
+            </div>
+          ))}
+        </div>
+      ))}
+  </div>
 ) : (
   <>
     <p className="eyebrow">HISTORIK</p>
@@ -729,12 +733,12 @@ async function syncConcept2() {
     )}
   </>
 )}
-         </div>
-                </section>
-              </div>
-            )}
+</section>
+</div>
+)}
 
-            {page === "school" && (
+{page === "school" && (
+
               <div className="section-layout">
                 <section className="panel">
                   <div className="panel-head">
